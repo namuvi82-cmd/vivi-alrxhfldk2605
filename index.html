@@ -1892,7 +1892,7 @@ addEventListener("keydown",e=>{if(!ar.classList.contains("on")||ar.classList.con
 addEventListener("keyup",e=>{if(e.code==="ArrowUp"||e.code==="KeyW"||e.code==="KeyZ")inp.u=0;const k=kmap[e.code];if(e.code==="ArrowDown"||e.code==="KeyS")inp.d=0;else if(k)inp[k]=0;else if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW"||e.code==="KeyZ"){inp.j=0;if(p.vy<-120)p.vy*=.5}});
 const start=()=>{if(!started)openMenu()};
 tt.onclick=start;{let pend=0;const chk=()=>{const on=ar.classList.contains('on');if(!on&&!started)MN.classList.remove('on');if(pend||started||!on||ar.classList.contains('mini')||MN.classList.contains('on'))return;pend=1;setTimeout(()=>{pend=0;if(!started&&ar.classList.contains('on')&&!ar.classList.contains('mini')&&!MN.classList.contains('on'))openMenu()},2000)};new MutationObserver(chk).observe(ar,{attributes:true,attributeFilter:['class']})}
-(()=>{const sa=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true,pr=(()=>{const d=document.createElement("div");d.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(d);return d})(),ib=()=>Math.min(40,pr.offsetHeight||0),f=()=>{const els=[document.documentElement,document.body,$("#phone")],port=innerWidth<innerHeight&&innerWidth<600,h=sa()&&port?Math.max(innerHeight,Math.max(screen.width,screen.height)):0;for(const e of els)e.style.height=h?(e===els[2]?h-ib():h)+"px":""};f();addEventListener("resize",f);addEventListener("orientationchange",f);addEventListener("load",f)})();
+(()=>{const sa=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true,pr=(()=>{const d=document.createElement("div");d.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(d);return d})(),ib=()=>Math.min(40,pr.offsetHeight||0),f=()=>{const els=[document.documentElement,document.body,$("#phone")],port=innerWidth<innerHeight&&innerWidth<600,h=sa()&&port?Math.max(innerHeight,Math.max(screen.width,screen.height)):0;document.documentElement.classList.toggle("sa",!!h);for(const e of els)e.style.height=""};f();addEventListener("resize",f);addEventListener("orientationchange",f);addEventListener("load",f)})();
 $("#arRe").onclick=restart;
 window.__lueur={s:()=>({x:p.x,y:p.y,state,started}),sh:()=>SHELVES,put:(x,y)=>{p.x=x;p.y=y;p.vx=p.vy=0;p.on=false},tp:x=>{p.x=x;p.y=gnd(x);p.vx=p.vy=0;camX=x-110;camY=gnd(x)*.35}};
 })();
@@ -2574,7 +2574,7 @@ vi.addEventListener("pointerup",up);vi.addEventListener("pointercancel",up);
 <script>
 /* MODE DEV : saute verrouillage, Face ID et code. Mettre DEV_SKIP=false pour la version finale. */
 const DEV_SKIP=false;
-/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b680";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
+/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b683";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
 if(DEV_SKIP||NEWB){try{const p=document.querySelector("#phone");p.classList.add("open");[["#pass","gone"],["#lock","up"],["#fid","off"]].forEach(([q,c])=>{const e=document.querySelector(q);if(e)e.classList.add(c)})}catch(e){}}
 </script>
 <script>
@@ -2731,8 +2731,8 @@ window.__openWeb=u=>{const A=window.__apps;if(!A){window.open(u,"_blank");return
 B.onclick=()=>{const A=window.__apps;if(!A)return;A.saf.goHome();setTimeout(()=>A.ms.open(),700)};
 })()</script>
 <style>#phone.dragging #sfW iframe,#phone.dragging #xcw iframe,#saf.sdrag #sfW iframe,#saf:not(.on) #sfW iframe,#saf.mini #sfW iframe{pointer-events:none!important}#phone.dragging #sfW::after,#saf.sdrag #sfW::after,#saf.mini #sfW::after{content:"";position:absolute;inset:0;z-index:5}</style>
-<style>#upBn{position:fixed;top:calc(max(env(safe-area-inset-top),54px) + 10px);left:50%;transform:translate(-50%,-140%);z-index:2147483000;background:#0a84ff;color:#fff;font:600 14px/1 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .35s ease;cursor:pointer;white-space:nowrap}#upBn.on{transform:translate(-50%,0)}</style>
-<script>(()=>{if(!/^https?:/.test(location.protocol))return;const b=document.createElement("div");b.id="upBn";b.textContent="Mettre à jour";document.body.appendChild(b);
+<style>#upBn{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:2147483000;background:#0a84ff;color:#fff;font:600 14px/1 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .35s ease,opacity .35s ease;cursor:pointer;white-space:nowrap}#upBn.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}</style>
+<script>(()=>{return;const b=document.createElement("div");b.id="upBn";b.textContent="Mettre à jour";document.body.appendChild(b);
 b.onclick=()=>{try{caches&&caches.keys&&caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())};
 const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=(t||"").trim();if(/^b\d+$/.test(t)&&t!==BUILD)b.classList.add("on")}).catch(()=>{});
 setTimeout(chk,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})()</script>
@@ -2872,5 +2872,8 @@ window.__calc=press;window.__calcShow=()=>D.textContent;window.__calcEx=()=>E.te
 <style>#cal .cdp{font-size:60px!important;height:72px!important;min-height:72px!important;max-height:72px;justify-content:flex-end}#cal .cex{font-size:26px!important;height:32px!important;min-height:32px!important;max-height:32px}</style>
 <style>#cal .cdp{font-size:43px!important;height:56px!important;min-height:56px!important;max-height:56px}#cal .cex{font-size:24px!important}</style>
 <style>#gk .gw{overflow-y:auto!important;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:120px!important;scrollbar-width:none}#gk .gw::-webkit-scrollbar{display:none}#gk::before{content:"";position:absolute;top:0;left:0;right:0;height:48px;background:#000;z-index:3;pointer-events:none}</style>
+<style>#sb{display:none!important}#phone::before{display:none!important}</style>
+<style>html.sa #phone{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;max-height:none!important;margin:0 auto!important}</style>
+<style>#upBn{display:none!important}</style>
 </body>
 </html>
