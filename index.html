@@ -2574,7 +2574,7 @@ vi.addEventListener("pointerup",up);vi.addEventListener("pointercancel",up);
 <script>
 /* MODE DEV : saute verrouillage, Face ID et code. Mettre DEV_SKIP=false pour la version finale. */
 const DEV_SKIP=false;
-/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b683";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
+/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b688";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
 if(DEV_SKIP||NEWB){try{const p=document.querySelector("#phone");p.classList.add("open");[["#pass","gone"],["#lock","up"],["#fid","off"]].forEach(([q,c])=>{const e=document.querySelector(q);if(e)e.classList.add(c)})}catch(e){}}
 </script>
 <script>
@@ -2875,5 +2875,8 @@ window.__calc=press;window.__calcShow=()=>D.textContent;window.__calcEx=()=>E.te
 <style>#sb{display:none!important}#phone::before{display:none!important}</style>
 <style>html.sa #phone{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;max-height:none!important;margin:0 auto!important}</style>
 <style>#upBn{display:none!important}</style>
+<style>#lk{display:none!important}</style>
+<style>html.sa #phone{top:0!important;bottom:auto!important;height:calc(100dvh + var(--ext,0px))!important}html.sa #phone::after{bottom:20px!important}</style>
+<style>html.sa{--ext:18px}</style>
 </body>
 </html>
