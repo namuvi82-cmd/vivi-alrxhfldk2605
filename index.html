@@ -2574,7 +2574,7 @@ vi.addEventListener("pointerup",up);vi.addEventListener("pointercancel",up);
 <script>
 /* MODE DEV : saute verrouillage, Face ID et code. Mettre DEV_SKIP=false pour la version finale. */
 const DEV_SKIP=false;
-/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b679";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
+/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b680";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
 if(DEV_SKIP||NEWB){try{const p=document.querySelector("#phone");p.classList.add("open");[["#pass","gone"],["#lock","up"],["#fid","off"]].forEach(([q,c])=>{const e=document.querySelector(q);if(e)e.classList.add(c)})}catch(e){}}
 </script>
 <script>
@@ -2731,7 +2731,7 @@ window.__openWeb=u=>{const A=window.__apps;if(!A){window.open(u,"_blank");return
 B.onclick=()=>{const A=window.__apps;if(!A)return;A.saf.goHome();setTimeout(()=>A.ms.open(),700)};
 })()</script>
 <style>#phone.dragging #sfW iframe,#phone.dragging #xcw iframe,#saf.sdrag #sfW iframe,#saf:not(.on) #sfW iframe,#saf.mini #sfW iframe{pointer-events:none!important}#phone.dragging #sfW::after,#saf.sdrag #sfW::after,#saf.mini #sfW::after{content:"";position:absolute;inset:0;z-index:5}</style>
-<style>#upBn{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-140%);z-index:2147483000;background:#0a84ff;color:#fff;font:600 14px/1 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .35s ease;cursor:pointer;white-space:nowrap}#upBn.on{transform:translate(-50%,0)}</style>
+<style>#upBn{position:fixed;top:calc(max(env(safe-area-inset-top),54px) + 10px);left:50%;transform:translate(-50%,-140%);z-index:2147483000;background:#0a84ff;color:#fff;font:600 14px/1 -apple-system,system-ui,sans-serif;padding:10px 18px;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .35s ease;cursor:pointer;white-space:nowrap}#upBn.on{transform:translate(-50%,0)}</style>
 <script>(()=>{if(!/^https?:/.test(location.protocol))return;const b=document.createElement("div");b.id="upBn";b.textContent="Mettre à jour";document.body.appendChild(b);
 b.onclick=()=>{try{caches&&caches.keys&&caches.keys().then(k=>k.forEach(x=>caches.delete(x)))}catch(e){}location.replace(location.pathname+"?v="+Date.now())};
 const chk=()=>fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{t=(t||"").trim();if(/^b\d+$/.test(t)&&t!==BUILD)b.classList.add("on")}).catch(()=>{});
