@@ -2574,7 +2574,7 @@ vi.addEventListener("pointerup",up);vi.addEventListener("pointercancel",up);
 <script>
 /* MODE DEV : saute verrouillage, Face ID et code. Mettre DEV_SKIP=false pour la version finale. */
 const DEV_SKIP=false;
-/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b688";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
+/* MAJ : si une nouvelle version (BUILD change) remplace une ancienne déjà ouverte, saute verrouillage/Face ID/code et va à l'écran d'accueil. 1re install = intro normale. */const BUILD="b689";let NEWB=false;try{const pv=localStorage.getItem("lueurBuild");if(pv!==BUILD)localStorage.setItem("lueurBuild",BUILD);NEWB=false}catch(e){}
 if(DEV_SKIP||NEWB){try{const p=document.querySelector("#phone");p.classList.add("open");[["#pass","gone"],["#lock","up"],["#fid","off"]].forEach(([q,c])=>{const e=document.querySelector(q);if(e)e.classList.add(c)})}catch(e){}}
 </script>
 <script>
@@ -2878,5 +2878,7 @@ window.__calc=press;window.__calcShow=()=>D.textContent;window.__calcEx=()=>E.te
 <style>#lk{display:none!important}</style>
 <style>html.sa #phone{top:0!important;bottom:auto!important;height:calc(100dvh + var(--ext,0px))!important}html.sa #phone::after{bottom:20px!important}</style>
 <style>html.sa{--ext:18px}</style>
+<style>@media (display-mode:standalone){html,html body{background:#f00!important}}html.sa,html.sa body{background:#f00!important}</style>
+<script>(()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:60px;left:8px;z-index:2147483600;background:rgba(0,0,0,.8);color:#0f0;font:11px/1.35 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre";document.body.appendChild(d);const P=(v,fx)=>{const e=document.createElement("div");e.style.cssText=(fx?"position:fixed;":"position:absolute;")+"top:0;left:0;width:1px;visibility:hidden;height:"+v;document.body.appendChild(e);const h=e.offsetHeight;e.remove();return h};const u=()=>{const ph=document.getElementById("phone").getBoundingClientRect(),vv=window.visualViewport;d.textContent=[BUILD,"standalone:"+(matchMedia("(display-mode:standalone)").matches||navigator.standalone===true),"cls:"+document.documentElement.className,"inner:"+innerWidth+"x"+innerHeight,"screen:"+screen.width+"x"+screen.height,"vv:"+(vv?Math.round(vv.height):"-"),"safeB:"+P("env(safe-area-inset-bottom,0px)",1)+" safeT:"+P("env(safe-area-inset-top,0px)",1),"vh:"+P("100vh")+" lvh:"+P("100lvh")+" dvh:"+P("100dvh"),"fixed100%:"+P("100%",1),"phone:"+Math.round(ph.top)+"->"+Math.round(ph.bottom)].join("\n")};u();setInterval(u,800)})()</script>
 </body>
 </html>
